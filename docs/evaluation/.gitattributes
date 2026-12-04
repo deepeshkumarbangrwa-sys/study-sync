@@ -1,0 +1,4 @@
+# Preserve the byte-for-byte test records on every checkout.
+* -text
+interface/browser-runs.csv -whitespace
+quality/service-c8.log -whitespace

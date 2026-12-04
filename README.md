@@ -6,9 +6,9 @@ PadhSang is a collaborative workspace for student projects. Its name combines th
 
 The application uses Next.js, React, TypeScript, Tailwind CSS, Auth.js, and Prisma. Local development uses SQLite; the hosting configuration uses PostgreSQL on Neon and a Node web service on Render.
 
-**Hosted app:** https://studysync-lw0p.onrender.com
+**Final project materials** · [Technical report (PDF)](docs/publication/PadhSang_Report.pdf) · [A3 poster (PDF)](docs/publication/PadhSang_Poster_A3.pdf) · [Test results and data](docs/evaluation/)
 
-The application and database are deployed on free plans. Google and Microsoft sign-in remain unavailable until the provider credentials are entered in Render. Follow the [production sign-in setup](docs/DEPLOYMENT.md#current-deployment) to complete this step. After inactivity, the first visit may take longer while Render starts the service.
+The original Render account was suspended after the November deployment. To try PadhSang, follow [Run locally](#run-locally). The evaluation used synthetic accounts.
 
 ## Features
 
@@ -117,8 +117,8 @@ See [Deployment guide](docs/DEPLOYMENT.md) for the Render web service, Neon Post
 
 SQLite development and PostgreSQL production have separate schemas and migration histories. Provisioning the hosted database does **not** transfer existing local users, tasks, or sessions. Keep the original SQLite database until any required data transfer has been planned and verified.
 
-## Verification and project evidence
+## Final evaluation
 
-A successful build, a live URL, and a completed OAuth sign-in are separate checks. Real provider sign-in still requires your app registrations, production callback URLs, and a consenting account. Record the checks you actually perform before describing the app as fully verified.
+The service suite passed all 25 tests. Five browser workflows passed in Chromium, Firefox and WebKit at two starting viewport sizes, giving 30 recorded passes. Both SQLite and PostgreSQL met the full deadline-decision rule in all 1,000 two-caller trials per database. With 5 to 20 callers, PostgreSQL met the rule in 300 of 300 trials and SQLite in 160 of 300. The rule requires both a consistent saved deadline and an expected reply to every caller. [Results and data](docs/evaluation/)
 
-No user study, usability findings, or improvement in learning outcomes is implied by the implementation. Use measured results and actual feedback for the project report and poster.
+The browser tests start with synthetic sessions. The project record includes a Google callback URL and a Microsoft consent prompt. It also records a reported Microsoft sign-in, but the host and a completed ARU-tenant callback could not be verified from the retained evidence. [Technical report](docs/publication/PadhSang_Report.pdf)

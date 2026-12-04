@@ -1,0 +1,15 @@
+{
+  "engine": "sqlite",
+  "version": [
+    {
+      "version": "3.45.0"
+    }
+  ],
+  "settings": [
+    {
+      "journal_mode": "delete"
+    }
+  ],
+  "started": "2026-12-04T10:47:38.841Z",
+  "pool": 20
+}

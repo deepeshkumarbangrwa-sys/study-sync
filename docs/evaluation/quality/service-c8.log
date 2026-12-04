@@ -1,0 +1,75 @@
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v5.22.0) to ./node_modules/@prisma/client in 304ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": SQLite database "test.db" at "file:/tmp/studysync-test-BNn8Vr/test.db"
+
+4 migrations found in prisma/migrations
+
+Applying migration `20261109000100_initial_auth`
+Applying migration `20261109000200_add_planner`
+Applying migration `20261109000300_add_projects`
+Applying migration `20261109000400_add_extensions`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261109000100_initial_auth/
+    └─ migration.sql
+  └─ 20261109000200_add_planner/
+    └─ migration.sql
+  └─ 20261109000300_add_projects/
+    └─ migration.sql
+  └─ 20261109000400_add_extensions/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+✔ sign-in retains an invitation or project destination within the app (1.674721ms)
+✔ sign-in rejects external, ambiguous, malformed, and recursive destinations (0.335105ms)
+✔ Google and Microsoft are enabled by the isolated test configuration (1.439778ms)
+✔ database sessions expose the database user ID needed for ownership checks (0.221533ms)
+✔ task validation trims editable fields and rejects invalid dates and lengths (2.507295ms)
+✔ a user's task changes persist and client ownership fields are ignored (46.15967ms)
+✔ another user cannot read, update, complete, or delete a task (15.792893ms)
+✔ invalid task mutations cannot write malformed status or date values (9.967517ms)
+✔ concurrent timer starts resume a single persistent session (55.926826ms)
+✔ timer completion uses elapsed server time and records a finished block once (24.018073ms)
+✔ another user cannot complete or reset a focus session (8.880301ms)
+✔ reset sessions cannot be saved or inflate study totals (10.460009ms)
+✔ UTC week boundaries start Monday and handle year rollover (0.302355ms)
+✔ dashboard aggregates only the owner's current-week completed blocks and active modules (46.074041ms)
+✔ project creation fixes ownership to the authenticated user and hides it from nonmembers (94.121063ms)
+✔ only owners can create, assign, edit, and delete shared tasks (46.440162ms)
+✔ only the assignee or owner can complete a task and assignments appear only to that assignee (34.37776ms)
+✔ invitations store only hashes, require owner management, and joining is idempotent (33.662063ms)
+✔ expired, revoked, and replaced invitations cannot admit users (26.255211ms)
+✔ feedback belongs to a task in the same project and cannot impersonate its author (47.871597ms)
+✔ invalid shared task and message inputs cannot be persisted (22.642161ms)
+✔ only the assignee requests extra time and only the owner decides it (51.850008ms)
+✔ rejecting an extension leaves the deadline unchanged and permits a new request (28.480642ms)
+✔ a changed assignment rolls back approval and leaves a stale request rejectable (27.789712ms)
+✔ concurrent extension decisions have one winner and a consistent task deadline (25.585653ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1793.091712
+-----------------------|---------|----------|---------|---------|-----------------------------------
+File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                 
+-----------------------|---------|----------|---------|---------|-----------------------------------
+All files              |   98.92 |    88.05 |    99.1 |   98.92 |                                   
+ auth-redirect.ts      |     100 |    89.28 |     100 |     100 | 1-4,27                            
+ planner-validation.ts |   97.84 |    93.61 |     100 |   97.84 | 45-46                             
+ planner.ts            |   98.64 |    86.15 |     100 |   98.64 | 109,146                           
+ prisma.ts             |     100 |    71.42 |     100 |     100 | 1-7                               
+ project-validation.ts |   97.43 |    86.66 |   95.45 |   97.43 | 83-84,150-151                     
+ projects.ts           |     100 |    88.11 |     100 |     100 | ...52,254-255,271-272,277,285,295 
+-----------------------|---------|----------|---------|---------|-----------------------------------

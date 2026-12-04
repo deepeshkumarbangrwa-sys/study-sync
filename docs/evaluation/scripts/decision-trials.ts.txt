@@ -1,0 +1,49 @@
+import { appendFileSync, writeFileSync } from 'node:fs'
+import { performance } from 'node:perf_hooks'
+import { setTimeout as wait } from 'node:timers/promises'
+import { prisma } from './prisma'
+import { createProjectForUser, createProjectInvitationForUser, createProjectTaskForUser,
+  decideTaskExtensionForUser, joinProjectForUser, requestTaskExtensionForUser } from './projects'
+
+async function main() {
+  const file = process.env.TRIAL_FILE
+  if (!file || process.env.EVALUATION_FIXTURE !== 'disposable') throw Error('Disposable fixture required')
+  const engine = process.env.TRIAL_ENGINE
+  const version = engine === 'postgres' ? await prisma.$queryRaw`SHOW server_version` : await prisma.$queryRaw`SELECT sqlite_version() AS version`
+  const settings = engine === 'postgres' ? await prisma.$queryRaw`SHOW transaction_isolation` : await prisma.$queryRaw`PRAGMA journal_mode`
+  const owner = await prisma.user.create({data: {name: 'Fixture owner'}})
+  const member = await prisma.user.create({data: {name: 'Fixture assignee'}})
+  const date = (days:number) => new Date(Date.now() + days*86400000).toISOString().slice(0,10)
+  const due = date(1), requested = date(3)
+  writeFileSync(file, '')
+  writeFileSync(file+'.meta.json', JSON.stringify({engine,version,settings,started:new Date().toISOString(),pool:20},null,2))
+  let trials=0
+  for (const writers of [2,5,10,20]) {
+    const repetitions = writers === 2 ? 250 : 25
+    for (let rep=0; rep < repetitions; rep++) {
+      for (const windowMs of [0,10,50,200]) {
+        const project=await createProjectForUser(owner.id,{name:'Fixture '+(++trials)})
+        const invite=await createProjectInvitationForUser(owner.id,project.id)
+        const joinStart=performance.now(); await joinProjectForUser(member.id,invite.token)
+        const joinMs=performance.now()-joinStart
+        const task=await createProjectTaskForUser(owner.id,project.id,{title:'Source review',priority:'MEDIUM',assigneeId:member.id,dueDate:due})
+        const request=await requestTaskExtensionForUser(member.id,project.id,task.id,{requestedDate:requested,reason:'Additional review'})
+        const calls=await Promise.all(Array.from({length:writers},async (_,index)=>{
+          const delay=Math.round(index*windowMs/(writers-1)); if(delay) await wait(delay)
+          const start=performance.now(), approve=(index+rep)%2===0
+          try { await decideTaskExtensionForUser(owner.id,project.id,request.id,approve)
+            return {writer:index+1,approve,ms:performance.now()-start,outcome:'success'}
+          } catch(error){const message=error instanceof Error ? error.message : String(error)
+            return {writer:index+1,approve,ms:performance.now()-start,outcome:message==='This request has already been decided.'?'already decided':'other',detail:message==='This request has already been decided.'?undefined:message.slice(-220)}
+          }
+        }))
+        const [saved,finalTask]=await Promise.all([prisma.taskExtensionRequest.findUniqueOrThrow({where:{id:request.id}}),prisma.projectTask.findUniqueOrThrow({where:{id:task.id}})])
+        const winners=calls.filter(c=>c.outcome==='success');const rejects=calls.filter(c=>c.outcome==='already decided').length
+        const consistent=winners.length===1 && saved.status===(winners[0].approve?'APPROVED':'REJECTED') && finalTask.dueDate===(saved.status==='APPROVED'?requested:due) && saved.pendingTaskId===null && saved.decidedById===owner.id
+        appendFileSync(file,JSON.stringify({trial:trials,writers,windowMs,joinMs,consistent,expectedResponses:rejects===writers-1,decision:saved.status,calls})+'\n')
+      }
+    }
+  }
+  console.log(`${engine}: ${trials} trials completed`)
+}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>prisma.$disconnect())

@@ -1,0 +1,15 @@
+{
+  "engine": "postgres",
+  "version": [
+    {
+      "server_version": "19.0"
+    }
+  ],
+  "settings": [
+    {
+      "transaction_isolation": "read committed"
+    }
+  ],
+  "started": "2026-12-04T10:47:40.076Z",
+  "pool": 20
+}

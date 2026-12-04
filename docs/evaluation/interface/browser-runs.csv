@@ -1,0 +1,31 @@
+workflow,scenario,engine and starting viewport,outcome,duration ms
+B1,anonymous visitors sign in and both OAuth providers expose the expected callback routes,chromium Desktop,passed,682
+B1,anonymous visitors sign in and both OAuth providers expose the expected callback routes,chromium Mobile,passed,591
+B1,anonymous visitors sign in and both OAuth providers expose the expected callback routes,firefox Desktop,passed,2729
+B1,anonymous visitors sign in and both OAuth providers expose the expected callback routes,firefox Mobile,passed,1977
+B1,anonymous visitors sign in and both OAuth providers expose the expected callback routes,webkit Desktop,passed,1824
+B1,anonymous visitors sign in and both OAuth providers expose the expected callback routes,webkit Mobile,passed,658
+B2,"personal tasks can be created, edited, persisted, completed, reopened, and deleted",chromium Desktop,passed,1770
+B2,"personal tasks can be created, edited, persisted, completed, reopened, and deleted",chromium Mobile,passed,1320
+B2,"personal tasks can be created, edited, persisted, completed, reopened, and deleted",firefox Desktop,passed,2246
+B2,"personal tasks can be created, edited, persisted, completed, reopened, and deleted",firefox Mobile,passed,2198
+B2,"personal tasks can be created, edited, persisted, completed, reopened, and deleted",webkit Desktop,passed,2626
+B2,"personal tasks can be created, edited, persisted, completed, reopened, and deleted",webkit Mobile,passed,1777
+B3,focus sessions resume after reload and record completed time only once,chromium Desktop,passed,1097
+B3,focus sessions resume after reload and record completed time only once,chromium Mobile,passed,729
+B3,focus sessions resume after reload and record completed time only once,firefox Desktop,passed,2017
+B3,focus sessions resume after reload and record completed time only once,firefox Mobile,passed,1968
+B3,focus sessions resume after reload and record completed time only once,webkit Desktop,passed,1040
+B3,focus sessions resume after reload and record completed time only once,webkit Mobile,passed,1306
+B4,"a project invitation leads to assigned work, feedback, an approved extension, and completion",chromium Desktop,passed,3845
+B4,"a project invitation leads to assigned work, feedback, an approved extension, and completion",chromium Mobile,passed,4795
+B4,"a project invitation leads to assigned work, feedback, an approved extension, and completion",firefox Desktop,passed,5863
+B4,"a project invitation leads to assigned work, feedback, an approved extension, and completion",firefox Mobile,passed,5785
+B4,"a project invitation leads to assigned work, feedback, an approved extension, and completion",webkit Desktop,passed,8882
+B4,"a project invitation leads to assigned work, feedback, an approved extension, and completion",webkit Mobile,passed,6376
+B5,private projects are unavailable to nonmembers and expired sessions redirect to login,chromium Desktop,passed,446
+B5,private projects are unavailable to nonmembers and expired sessions redirect to login,chromium Mobile,passed,418
+B5,private projects are unavailable to nonmembers and expired sessions redirect to login,firefox Desktop,passed,1364
+B5,private projects are unavailable to nonmembers and expired sessions redirect to login,firefox Mobile,passed,651
+B5,private projects are unavailable to nonmembers and expired sessions redirect to login,webkit Desktop,passed,519
+B5,private projects are unavailable to nonmembers and expired sessions redirect to login,webkit Mobile,passed,618

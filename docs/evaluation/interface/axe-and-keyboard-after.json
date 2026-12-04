@@ -1,0 +1,184 @@
+{
+  "rows": [
+    {
+      "size": "Desktop",
+      "route": "Sign-in",
+      "axe": "4.14.1",
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "size": "Desktop",
+      "route": "Dashboard and planner",
+      "axe": "4.14.1",
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "size": "Desktop",
+      "route": "Project list",
+      "axe": "4.14.1",
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "size": "Desktop",
+      "route": "Project workspace",
+      "axe": "4.14.1",
+      "incomplete": [
+        "aria-prohibited-attr"
+      ],
+      "violations": []
+    },
+    {
+      "size": "Desktop",
+      "route": "Invitation",
+      "axe": "4.14.1",
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "size": "Desktop",
+      "route": "Open planner editor",
+      "axe": "4.14.1",
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "size": "Mobile",
+      "route": "Sign-in",
+      "axe": "4.14.1",
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "size": "Mobile",
+      "route": "Dashboard and planner",
+      "axe": "4.14.1",
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "size": "Mobile",
+      "route": "Project list",
+      "axe": "4.14.1",
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "size": "Mobile",
+      "route": "Project workspace",
+      "axe": "4.14.1",
+      "incomplete": [
+        "aria-prohibited-attr"
+      ],
+      "violations": []
+    },
+    {
+      "size": "Mobile",
+      "route": "Invitation",
+      "axe": "4.14.1",
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "size": "Mobile",
+      "route": "Open planner editor",
+      "axe": "4.14.1",
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    }
+  ],
+  "keyboard": [
+    {
+      "size": "Desktop",
+      "order": [
+        {
+          "label": "Skip to workspace",
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "visible": true
+        },
+        {
+          "label": "My dashboard",
+          "visible": true
+        },
+        {
+          "label": "Sign out",
+          "visible": true
+        },
+        {
+          "label": "View projects →",
+          "visible": true
+        },
+        {
+          "label": "+ New task",
+          "visible": true
+        }
+      ],
+      "reached": true,
+      "focused": true,
+      "modalCount": 0,
+      "escapeClosed": true,
+      "cancelReached": true,
+      "closed": true,
+      "focusReturned": true,
+      "cancelFocusReturned": true
+    },
+    {
+      "size": "Mobile",
+      "order": [
+        {
+          "label": "Skip to workspace",
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "visible": true
+        },
+        {
+          "label": "My dashboard",
+          "visible": true
+        },
+        {
+          "label": "Sign out",
+          "visible": true
+        },
+        {
+          "label": "View projects →",
+          "visible": true
+        },
+        {
+          "label": "+ New task",
+          "visible": true
+        }
+      ],
+      "reached": true,
+      "focused": true,
+      "modalCount": 0,
+      "escapeClosed": true,
+      "cancelReached": true,
+      "closed": true,
+      "focusReturned": true,
+      "cancelFocusReturned": true
+    }
+  ]
+}
