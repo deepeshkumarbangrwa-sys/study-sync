@@ -42,7 +42,7 @@ export function ProjectDiscussion({
             <li key={message.id} className="rounded-xl border border-slate-100 bg-white p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <p className="break-words text-xs font-semibold text-slate-800">{message.authorName}</p>
-                <time dateTime={message.createdAt} className="text-xs text-slate-400">{displayTimestamp(message.createdAt)} UTC</time>
+                <time dateTime={message.createdAt} className="text-xs text-slate-600">{displayTimestamp(message.createdAt)} UTC</time>
               </div>
               <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{message.body}</p>
             </li>
@@ -62,7 +62,7 @@ export function ProjectDiscussion({
           <label htmlFor={inputId} className="text-sm font-medium">{taskId ? "Feedback message" : "Project message"}</label>
           <textarea id={inputId} name="body" required maxLength={2000} rows={3} value={body} onChange={(event) => setBody(event.currentTarget.value)} className={inputClass} placeholder={taskId ? "Share feedback or an update…" : "What would you like your team to know?"} />
           <div className="mt-3 flex items-center justify-between gap-3">
-            <p className="text-xs text-slate-400">{body.length}/2000</p>
+            <p className="text-xs text-slate-600">{body.length}/2000</p>
             <button type="submit" disabled={!body.trim()} className={primaryButton}>{pending ? "Posting…" : taskId ? "Post feedback" : "Post message"}</button>
           </div>
         </fieldset>
